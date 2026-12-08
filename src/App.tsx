@@ -1,3 +1,8 @@
+import { Input } from './shared/ui/input/Input.tsx';
+import { LensIcon } from './shared/ui/Icons/LensIcon.tsx';
+import s from './App.module.scss';
+import { useState } from 'react';
+
 /**
  * Placeholder starting point.
  *
@@ -6,15 +11,18 @@
  * assistant, and build it in small, understood steps. Replace this component as
  * you go, and record each decision in CHANGELOG.md.
  */
+
 export function App() {
+  const [inputValue, setInputValue] = useState('');
+
   return (
-    <main>
-      <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+    <main className={s.main}>
+      <Input
+        placeholder="Search city..."
+        icon={<LensIcon />}
+        value={inputValue}
+        onChangeVal={setInputValue}
+      ></Input>
     </main>
   );
 }

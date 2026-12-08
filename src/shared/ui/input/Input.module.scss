@@ -1,0 +1,23 @@
+.inputWrapper {
+  max-width: 100%;
+  border-radius: 20px;
+  border: 2px solid var(--color-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.input {
+  color: var(--color-text-primary);
+  width: 100%;
+  padding: 10px;
+  border: none;
+  outline: none;
+  font-size: var(--font-size-medium);
+  background: none;
+}
+
+.iconInput {
+  margin-left: 10px;
+  color: var(--color-bg-accent);
+}
