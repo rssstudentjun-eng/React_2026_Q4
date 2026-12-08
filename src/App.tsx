@@ -17,6 +17,7 @@ export function App() {
 
   return (
     <main className={s.main}>
+      <h1>Weather Dashboard</h1>
       <Input
         placeholder="Search city..."
         icon={<LensIcon />}
