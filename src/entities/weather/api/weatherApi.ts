@@ -4,8 +4,13 @@ export const getWeatherForecast = async (
   cityTitle: string,
   temperatureType: string,
 ): Promise<WeatherForecastResponseType> => {
+  const cityParams = new URLSearchParams({
+    name: cityTitle,
+    count: '1',
+  });
+
   const responseCoordinate = await fetch(
-    `https://geocoding-api.open-meteo.com/v1/search?name=${cityTitle}&count=1&language=en&format=json`,
+    `https://geocoding-api.open-meteo.com/v1/search?${cityParams}`,
   );
 
   if (!responseCoordinate.ok) {

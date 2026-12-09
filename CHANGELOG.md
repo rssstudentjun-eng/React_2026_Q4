@@ -27,3 +27,21 @@
 - **TODO:** Connect the submitted search to the weather request through `useEffect`, align the response type with `current`, and display loading, errors, and results.
 - **Skills used:** /log-decision
 - **Skills used:** /review
+
+## 2026-05-09 — Review of the connected weather search
+
+- **Did:** Reviewed the new search form, weather effect, and result display. Lint passed. Formatting flagged four files. Build and coverage could not be verified in the review environment.
+- **Options considered:** No design decisions were made in this review.
+- **Decision & justification:** Open — the student has yet to choose which finding to address first.
+- **Concepts explained:** The result should identify the submitted city, especially when the form clears the input.
+- **TODO:** Verify the search behavior, including the result label and error states, and pass the formatting check.
+- **Skills used:** /review
+
+## 2026-05-09 — Details of commit `06d1511`
+
+- **Did:** Added `UnitsSelector` with °C and °F options and moved the Search button from `Input` to `App`. Updated `Input` to report text changes through `changeValue`. Added an `OutputField` placeholder and TypeScript types for the Open-Meteo responses. Search submission captured and displayed the city and units. The Open-Meteo helper was added separately from the submit flow.
+- **Options considered:** See the earlier entry on search form state.
+- **Decision & justification:** Separate `useState` values were used for the city and units. The student's reason is still open.
+- **Concepts explained:** A submitted search captures the form values at the moment of submission.
+- **TODO:** At this commit, wiring the weather request to the UI and updating the response type for `current` were still pending.
+- **Skills used:** /log-decision
