@@ -1,7 +1,9 @@
 import { Input } from './shared/ui/input/Input.tsx';
-import { LensIcon } from './shared/ui/Icons/LensIcon.tsx';
 import s from './App.module.scss';
 import { useState } from 'react';
+import { UnitsSelector } from './entities/weather/ui/UnitSelector.tsx';
+import { OutputField } from './entities/weather/ui/OutputField.tsx';
+import { Button } from './shared/ui/button/Button.tsx';
 
 /**
  * Placeholder starting point.
@@ -14,16 +16,39 @@ import { useState } from 'react';
 
 export function App() {
   const [inputValue, setInputValue] = useState('');
+  const [units, setUnits] = useState<'metric' | 'imperial'>('metric');
+
+  const [searchRequest, setSearchRequest] = useState<{
+    city: string;
+    units: 'metric' | 'imperial';
+  } | null>(null);
+
+  const submitValue = () => {
+    const city = inputValue.trim();
+    if (!city) return;
+
+    setSearchRequest({ city, units });
+  };
 
   return (
     <main className={s.main}>
       <h1>Weather Dashboard</h1>
-      <Input
-        placeholder="Search city..."
-        icon={<LensIcon />}
-        value={inputValue}
-        onChangeVal={setInputValue}
-      ></Input>
+
+      <Input placeholder="Search city..." value={inputValue} changeValue={setInputValue} />
+
+      <Button type="button" className={s.iconInput} onClick={submitValue}>
+        Search
+      </Button>
+
+      <UnitsSelector units={units} onUnitsChange={setUnits} />
+
+      {searchRequest && (
+        <p>
+          {searchRequest.city} · {searchRequest.units}
+        </p>
+      )}
+
+      <OutputField />
     </main>
   );
 }

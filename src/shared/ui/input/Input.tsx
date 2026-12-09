@@ -1,20 +1,14 @@
-import { Button } from '../button/Button.tsx';
-import s from './Input.module.scss';
-import type { InputHTMLAttributes, ReactNode, KeyboardEvent } from 'react';
+import { type InputHTMLAttributes, type ReactNode, type KeyboardEvent } from 'react';
 
 type InputProps = InputHTMLAttributes<HTMLInputElement> & {
   icon?: ReactNode;
-  enterVal?: (val: string) => void;
-  onChangeVal?: (value: string) => void;
   onClose?: () => void;
+  changeValue: (value: string) => void;
+  onKeyDown?: (e: KeyboardEvent<HTMLInputElement>) => void;
+  value: string;
 };
 
-export const Input = ({ icon, enterVal, onChangeVal, value, onClose, onKeyDown }: InputProps) => {
-  const submitValue = () => {
-    console.log('submit value ', value);
-    enterVal?.(String(value));
-  };
-
+export const Input = ({ onClose, onKeyDown, value, changeValue }: InputProps) => {
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Escape') {
       onClose?.();
@@ -24,19 +18,18 @@ export const Input = ({ icon, enterVal, onChangeVal, value, onClose, onKeyDown }
     onKeyDown?.(e);
 
     if (e.key === 'Enter' && !e.defaultPrevented) {
-      submitValue();
+      changeValue(value);
     }
   };
 
   return (
     <div>
-      <Button aria-label="Search" className={s.iconInput} onClick={submitValue}>
-        {icon ? <span>{icon}</span> : null}
-      </Button>
       <input
         value={value}
         placeholder="Search city..."
-        onChange={(e) => onChangeVal?.(e.target.value)}
+        onChange={(e) => {
+          changeValue(e.target.value);
+        }}
         onKeyDown={handleKeyDown}
       />
     </div>
