@@ -45,3 +45,12 @@
 - **Concepts explained:** A submitted search captures the form values at the moment of submission.
 - **TODO:** At this commit, wiring the weather request to the UI and updating the response type for `current` were still pending.
 - **Skills used:** /log-decision
+
+## 2026-05-09 — State for saved locations
+
+- **Did:** Chose the state model for the saved-locations list.
+- **Options considered:** `useState` with pure update functions or `useReducer` with actions. Compared how each handles adding, removing, updating one city's status, and testing the update logic in isolation. See Basic Hooks and Advanced Hooks in `docs/hooks.md`.
+- **Decision & justification:** I want to use `useReducer` because it lets me keep the rules for adding and removing cities and updating each city's weather in one pure function.
+- **Concepts explained:** The reducer updates state from an action. Weather requests run through `useEffect`.
+- **TODO:** Define the reducer actions and start with adding and removing saved locations.
+- **Skills used:** /log-decision

@@ -1,46 +1,36 @@
-import type { CoordinateDataType, WeatherForecastResponseType } from './types.ts';
+import type { CoordinateDataType, Units, WeatherForecastResponseType } from './types.ts';
 
-export const getWeatherForecast = async (
-  cityTitle: string,
-  temperatureType: string,
-): Promise<WeatherForecastResponseType> => {
-  const cityParams = new URLSearchParams({
-    name: cityTitle,
-    count: '1',
-  });
-
-  const responseCoordinate = await fetch(
+export async function getWeatherForecast(cityTitle: string, units: Units) {
+  const cityParams = new URLSearchParams({ name: cityTitle, count: '1' });
+  const coordinateResponse = await fetch(
     `https://geocoding-api.open-meteo.com/v1/search?${cityParams}`,
   );
 
-  if (!responseCoordinate.ok) {
-    throw new Error('Failed to fetch weather forecast');
+  if (!coordinateResponse.ok) {
+    throw new Error('Failed to search for the city.');
   }
 
-  const data: CoordinateDataType = await responseCoordinate.json();
+  const coordinates: CoordinateDataType = await coordinateResponse.json();
+  const location = coordinates.results?.[0];
 
-  const location = data.results?.[0];
+  if (!location) {
+    throw new Error('City not found.');
+  }
 
-  if (!location) throw new Error('Location not found');
-
-  console.log(`Latitude: ${location?.latitude}, Longitude: ${location?.longitude}`);
-
-  const temperatureUnit = temperatureType === 'imperial' ? 'fahrenheit' : 'celsius';
-
-  const params = new URLSearchParams({
+  const forecastParams = new URLSearchParams({
     latitude: String(location.latitude),
     longitude: String(location.longitude),
     current: 'temperature_2m,weather_code',
-    temperature_unit: temperatureUnit,
+    temperature_unit: units === 'imperial' ? 'fahrenheit' : 'celsius',
   });
 
-  const responseForecast = await fetch(`https://api.open-meteo.com/v1/forecast?${params}`);
+  const forecastResponse = await fetch(`https://api.open-meteo.com/v1/forecast?${forecastParams}`);
 
-  if (!responseForecast.ok) {
-    throw new Error('Failed to fetch weather forecast');
+  if (!forecastResponse.ok) {
+    throw new Error('Failed to load the weather forecast.');
   }
 
-  const forecast = await responseForecast.json();
-  console.log(forecast);
-  return forecast;
-};
+  const forecast: WeatherForecastResponseType = await forecastResponse.json();
+
+  return { location, forecast, units, fetchedAt: Date.now() };
+}

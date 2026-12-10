@@ -1,58 +1,49 @@
-import { useEffect, useState } from 'react';
+import { useReducer } from 'react';
 import s from './App.module.scss';
-import { getWeatherForecast } from './entities/weather/api/weatherApi.ts';
+import { savedLocationsReducer } from './entities/weather/model/savedLocationsReducer.ts';
+import { toSavedLocation } from './entities/weather/model/toSavedLocation.ts';
+import { useWeatherSearch } from './entities/weather/model/useWeatherSearch.ts';
+import { CountryList } from './entities/weather/ui/countryList/CountryList.tsx';
 import { OutputField } from './entities/weather/ui/OutputField.tsx';
-import { SearchForm, type Units } from './entities/weather/ui/SearchForm.tsx';
-
-type SearchRequest = { city: string; units: Units };
-type Forecast = Awaited<ReturnType<typeof getWeatherForecast>>;
+import { SearchForm } from './entities/weather/ui/SearchForm.tsx';
+import { Button } from './shared/ui/button/Button.tsx';
 
 export function App() {
-  const [searchRequest, setSearchRequest] = useState<SearchRequest | null>(null);
-  const [forecast, setForecast] = useState<Forecast | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState('');
+  const { search, result, isLoading, error } = useWeatherSearch();
+  const [savedLocations, dispatch] = useReducer(savedLocationsReducer, []);
+  const locationToSave = result ? toSavedLocation(result) : null;
+  const isSaved = savedLocations.some(({ id }) => id === locationToSave?.id);
 
-  const submitValue = (city: string, units: Units) => {
-    setForecast(null);
-    setError('');
-    setIsLoading(true);
-    setSearchRequest({ city, units });
-  };
+  function removeLocation(id: string) {
+    dispatch({ type: 'removed', id });
+  }
 
-  useEffect(() => {
-    if (!searchRequest) return;
+  function toggleSavedLocation() {
+    if (!locationToSave) return;
 
-    const { city, units } = searchRequest;
-    let ignore = false;
-
-    async function loadWeather() {
-      try {
-        const data = await getWeatherForecast(city, units);
-        if (!ignore) setForecast(data);
-      } catch {
-        if (!ignore) setError('Failed to load weather data. Please try again.');
-      } finally {
-        if (!ignore) setIsLoading(false);
-      }
+    if (isSaved) {
+      removeLocation(locationToSave.id);
+    } else {
+      dispatch({ type: 'added', location: locationToSave });
     }
-
-    void loadWeather();
-    return () => {
-      ignore = true;
-    };
-  }, [searchRequest]);
+  }
 
   return (
     <main className={s.main}>
       <h1>Weather Dashboard</h1>
-      <SearchForm onSearch={submitValue} />
+      <SearchForm onSearch={search} />
       <OutputField
         isLoading={isLoading}
         error={error}
-        forecast={forecast}
-        city={searchRequest?.city}
+        forecast={result?.forecast ?? null}
+        city={result?.location.name}
       />
+      {locationToSave && (
+        <Button type="button" onClick={toggleSavedLocation}>
+          {isSaved ? 'Delete' : 'Save'}
+        </Button>
+      )}
+      <CountryList locations={savedLocations} onRemove={removeLocation} />
     </main>
   );
 }

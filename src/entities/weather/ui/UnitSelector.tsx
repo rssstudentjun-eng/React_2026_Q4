@@ -1,6 +1,8 @@
+import type { Units } from '../api/types.ts';
+
 type UnitsSelectorProps = {
-  units: 'metric' | 'imperial';
-  onUnitsChange: (newUnits: 'metric' | 'imperial') => void;
+  units: Units;
+  onUnitsChange: (newUnits: Units) => void;
 };
 
 export function UnitsSelector({ units, onUnitsChange }: UnitsSelectorProps) {
