@@ -1,4 +1,3 @@
-import { useReducer } from 'react';
 import s from './App.module.scss';
 import { savedLocationsReducer } from './entities/weather/model/savedLocationsReducer.ts';
 import { toSavedLocation } from './entities/weather/model/toSavedLocation.ts';
@@ -7,10 +6,17 @@ import { CountryList } from './entities/weather/ui/countryList/CountryList.tsx';
 import { OutputField } from './entities/weather/ui/OutputField.tsx';
 import { SearchForm } from './entities/weather/ui/SearchForm.tsx';
 import { Button } from './shared/ui/button/Button.tsx';
+import { useLocalStorage } from './shared/hooks/useLocalStorage.ts';
 
 export function App() {
   const { search, result, isLoading, error } = useWeatherSearch();
-  const [savedLocations, dispatch] = useReducer(savedLocationsReducer, []);
+  // =====
+  const [savedLocations, dispatch] = useLocalStorage(
+    'weather-dashboard:saved-locations',
+    savedLocationsReducer,
+    [],
+  );
+  // =====
   const locationToSave = result ? toSavedLocation(result) : null;
   const isSaved = savedLocations.some(({ id }) => id === locationToSave?.id);
 

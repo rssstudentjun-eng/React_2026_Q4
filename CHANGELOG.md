@@ -54,3 +54,12 @@
 - **Concepts explained:** The reducer updates state from an action. Weather requests run through `useEffect`.
 - **TODO:** Define the reducer actions and start with adding and removing saved locations.
 - **Skills used:** /log-decision
+
+## 2026-05-09 — Saved-location persistence
+
+- **Did:** Chose how to connect the saved-locations reducer to `localStorage`.
+- **Options considered:** Keep the list in `useReducer` and synchronize it through `useLocalStorage`, or let `useLocalStorage` own the list state. See Custom Hooks in `docs/hooks.md`.
+- **Decision & justification:** I chose to keep the list in `useReducer` and use `useLocalStorage` for persistence because this separates their responsibilities.
+- **Concepts explained:** The reducer stays pure. The hook handles reading and writing storage.
+- **TODO:** Restore the saved list on initialization and verify that additions and deletions survive a reload.
+- **Skills used:** /log-decision
