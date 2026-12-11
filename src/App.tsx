@@ -3,10 +3,10 @@ import { savedLocationsReducer } from './entities/weather/model/savedLocationsRe
 import { toSavedLocation } from './entities/weather/model/toSavedLocation.ts';
 import { useWeatherSearch } from './entities/weather/model/useWeatherSearch.ts';
 import { CountryList } from './entities/weather/ui/countryList/CountryList.tsx';
-import { OutputField } from './entities/weather/ui/OutputField.tsx';
 import { SearchForm } from './entities/weather/ui/SearchForm.tsx';
 import { Button } from './shared/ui/button/Button.tsx';
 import { useLocalStorage } from './shared/hooks/useLocalStorage.ts';
+import { WeatherResult } from './entities/weather/ui/WeatherResult.tsx';
 
 export function App() {
   const { search, result, isLoading, error } = useWeatherSearch();
@@ -40,17 +40,13 @@ export function App() {
     <main className={s.main}>
       <h1>Weather Dashboard</h1>
       <SearchForm onSearch={search} />
-      <OutputField
-        isLoading={isLoading}
-        error={error}
-        forecast={result?.forecast ?? null}
-        city={result?.location.name}
-      />
-      {locationToSave && (
-        <Button type="button" onClick={toggleSavedLocation}>
-          {isSaved ? 'Delete' : 'Save'}
-        </Button>
-      )}
+      <WeatherResult result={result} isLoading={isLoading} error={error}>
+        {locationToSave && (
+          <Button type="button" onClick={toggleSavedLocation}>
+            {isSaved ? 'Delete' : 'Save'}
+          </Button>
+        )}
+      </WeatherResult>
       <CountryList locations={savedLocations} onRemove={removeLocation} dispatch={dispatch} />
     </main>
   );

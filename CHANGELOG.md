@@ -74,3 +74,13 @@
 - **Decision & justification:** I extracted the refresh logic into a custom hook because it has its own flow. This keeps the logic separate from the JSX, which handles rendering.
 - **Verified:** I checked that clicking Refresh sets the status to `loading` and that `useEffect` starts the request. I then tested the flow manually in the browser.
 - **Skills used:** /log-decision
+
+## 2026-05-09 — Error Boundary for search results
+
+- **Did:** Added an `ErrorBoundary` around the weather result, a test error button, and a fallback with a Try again button.
+- **Options considered:** Wrap the entire dashboard or just the search result. Recover by reloading the page or retrying from the fallback.
+- **Decision & justification:** I wrapped the search result because it renders API data and can throw if expected fields are missing. The search form and saved cities remain usable if that block fails.
+- **Concepts explained:** The test button triggers a render error. Try again resets `hasError` and re-renders the result block.
+- **Verified:** I clicked Trigger test error and saw “Could not display the weather result.” and a Try again button. The search form and saved cities remained accessible.
+- **TODO:** Verify that the boundary logs the test error and add a test for the fallback and retry.
+- **Skills used:** /log-decision
