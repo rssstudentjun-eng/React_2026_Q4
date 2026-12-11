@@ -12,6 +12,9 @@ export function useWeatherSearch() {
   const [error, setError] = useState('');
 
   function search(city: string, units: Units) {
+    if (isLoading && request?.city === city && request.units === units) {
+      return;
+    }
     setResult(null);
     setError('');
     setIsLoading(true);

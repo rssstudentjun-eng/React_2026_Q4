@@ -2,7 +2,7 @@ import type { SavedLocation } from '../api/types.ts';
 
 type Weather = NonNullable<SavedLocation['weather']>;
 
-type SavedLocationsAction =
+export type SavedLocationsAction =
   | { type: 'added'; location: SavedLocation }
   | { type: 'removed'; id: string }
   | { type: 'refreshStarted'; id: string }

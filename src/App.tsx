@@ -51,7 +51,7 @@ export function App() {
           {isSaved ? 'Delete' : 'Save'}
         </Button>
       )}
-      <CountryList locations={savedLocations} onRemove={removeLocation} />
+      <CountryList locations={savedLocations} onRemove={removeLocation} dispatch={dispatch} />
     </main>
   );
 }

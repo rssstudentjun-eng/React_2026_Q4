@@ -1,36 +1,45 @@
 import type { CoordinateDataType, Units, WeatherForecastResponseType } from './types.ts';
 
 export async function getWeatherForecast(cityTitle: string, units: Units) {
-  const cityParams = new URLSearchParams({ name: cityTitle, count: '1' });
-  const coordinateResponse = await fetch(
-    `https://geocoding-api.open-meteo.com/v1/search?${cityParams}`,
-  );
+  const params = new URLSearchParams({ name: cityTitle, count: '1' });
+  const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?${params}`);
 
-  if (!coordinateResponse.ok) {
+  if (!response.ok) {
     throw new Error('Failed to search for the city.');
   }
 
-  const coordinates: CoordinateDataType = await coordinateResponse.json();
-  const location = coordinates.results?.[0];
+  const data: CoordinateDataType = await response.json();
+  const location = data.results?.[0];
 
   if (!location) {
     throw new Error('City not found.');
   }
 
-  const forecastParams = new URLSearchParams({
-    latitude: String(location.latitude),
-    longitude: String(location.longitude),
+  const forecast = await getWeatherByCoordinates(location.latitude, location.longitude, units);
+
+  return { location, forecast, units, fetchedAt: Date.now() };
+}
+
+export async function getWeatherByCoordinates(
+  latitude: number,
+  longitude: number,
+  units: Units,
+  signal?: AbortSignal,
+): Promise<WeatherForecastResponseType> {
+  const params = new URLSearchParams({
+    latitude: String(latitude),
+    longitude: String(longitude),
     current: 'temperature_2m,weather_code',
     temperature_unit: units === 'imperial' ? 'fahrenheit' : 'celsius',
   });
 
-  const forecastResponse = await fetch(`https://api.open-meteo.com/v1/forecast?${forecastParams}`);
+  const response = await fetch(`https://api.open-meteo.com/v1/forecast?${params}`, {
+    signal: signal ?? null,
+  });
 
-  if (!forecastResponse.ok) {
+  if (!response.ok) {
     throw new Error('Failed to load the weather forecast.');
   }
 
-  const forecast: WeatherForecastResponseType = await forecastResponse.json();
-
-  return { location, forecast, units, fetchedAt: Date.now() };
+  return response.json();
 }

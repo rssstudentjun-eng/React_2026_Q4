@@ -67,3 +67,10 @@
 ## 2026-05-09 — Small UI refactor
 
 - **Did:** Simplified the shared `Button` and `Input` components, reused the shared `Units` type in `SearchForm`, made the saved-city check in `App` explicit, and corrected the `CountryItem` folder name.
+
+## 2026-05-09 — Refresh weather for a saved location
+
+- **Did:** Implemented `useLocationRefresh` to request weather for the selected saved location.
+- **Decision & justification:** I extracted the refresh logic into a custom hook because it has its own flow. This keeps the logic separate from the JSX, which handles rendering.
+- **Verified:** I checked that clicking Refresh sets the status to `loading` and that `useEffect` starts the request. I then tested the flow manually in the browser.
+- **Skills used:** /log-decision
