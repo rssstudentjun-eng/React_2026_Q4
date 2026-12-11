@@ -2,8 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Button } from '../../../shared/ui/button/Button.tsx';
 import { Input } from '../../../shared/ui/input/Input.tsx';
 import { UnitsSelector } from './UnitSelector.tsx';
-
-export type Units = 'metric' | 'imperial';
+import type { Units } from '../api/types.ts';
 
 type SearchFormProps = {
   onSearch: (city: string, units: Units) => void;
@@ -25,7 +24,12 @@ export function SearchForm({ onSearch }: SearchFormProps) {
 
   return (
     <form onSubmit={handleSubmit}>
-      <Input value={inputValue} changeValue={setInputValue} onClose={() => setInputValue('')} />
+      <Input
+        id="city"
+        value={inputValue}
+        changeValue={setInputValue}
+        onClose={() => setInputValue('')}
+      />
       <Button type="submit">Search</Button>
       <UnitsSelector units={units} onUnitsChange={setUnits} />
     </form>

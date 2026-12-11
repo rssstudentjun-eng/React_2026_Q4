@@ -1,3 +1,6 @@
+export type Units = 'metric' | 'imperial';
+export type Status = 'idle' | 'loading' | 'success' | 'error';
+
 export type CoordinateDataType = {
   results?: {
     name: string;
@@ -15,9 +18,6 @@ export type WeatherForecastResponseType = {
     temperature_2m: string;
   };
 };
-
-export type Units = 'metric' | 'imperial';
-export type Status = 'idle' | 'loading' | 'success' | 'error';
 
 export interface SavedLocation {
   id: string;

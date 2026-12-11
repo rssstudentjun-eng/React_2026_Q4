@@ -1,5 +1,5 @@
 import type { SavedLocation } from '../../api/types.ts';
-import { CountryItem } from './coutryItem/CountryItem.tsx';
+import { CountryItem } from './countryItem/CountryItem.tsx';
 import s from './CountryList.module.scss';
 
 type CountryListProps = {

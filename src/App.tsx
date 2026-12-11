@@ -10,15 +10,17 @@ import { useLocalStorage } from './shared/hooks/useLocalStorage.ts';
 
 export function App() {
   const { search, result, isLoading, error } = useWeatherSearch();
-  // =====
+
   const [savedLocations, dispatch] = useLocalStorage(
     'weather-dashboard:saved-locations',
     savedLocationsReducer,
     [],
   );
-  // =====
+
   const locationToSave = result ? toSavedLocation(result) : null;
-  const isSaved = savedLocations.some(({ id }) => id === locationToSave?.id);
+
+  const isSaved =
+    locationToSave !== null && savedLocations.some((location) => location.id === locationToSave.id);
 
   function removeLocation(id: string) {
     dispatch({ type: 'removed', id });

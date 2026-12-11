@@ -11,13 +11,15 @@ export function CountryItem({ location, onRemove }: CountryItemProps) {
   const tempC = location.weather?.tempC;
   const isImperial = location.units === 'imperial';
 
+  const temperature = tempC === undefined ? undefined : isImperial ? (tempC * 9) / 5 + 32 : tempC;
+  const unit = isImperial ? '°F' : '°C';
+
   return (
     <li className={s.countryItem}>
       <p>City: {location.name}</p>
-      {tempC !== undefined && (
+      {temperature !== undefined && (
         <p>
-          Temperature: {(isImperial ? (tempC * 9) / 5 + 32 : tempC).toFixed(1)}
-          {isImperial ? ' °F' : ' °C'}
+          Temperature: {temperature.toFixed(1)} {unit}
         </p>
       )}
       <Button

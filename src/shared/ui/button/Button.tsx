@@ -1,14 +1,5 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import type { ButtonHTMLAttributes } from 'react';
 
-type BtnProps = {
-  children: ReactNode;
-  className?: string;
-} & ButtonHTMLAttributes<HTMLButtonElement>;
-
-export const Button = ({ children, className, ...props }: BtnProps) => {
-  return (
-    <button className={className} {...props}>
-      {children}
-    </button>
-  );
-};
+export function Button({ type = 'button', ...props }: ButtonHTMLAttributes<HTMLButtonElement>) {
+  return <button type={type} {...props} />;
+}

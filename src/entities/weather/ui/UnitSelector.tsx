@@ -2,7 +2,7 @@ import type { Units } from '../api/types.ts';
 
 type UnitsSelectorProps = {
   units: Units;
-  onUnitsChange: (newUnits: Units) => void;
+  onUnitsChange: (units: Units) => void;
 };
 
 export function UnitsSelector({ units, onUnitsChange }: UnitsSelectorProps) {

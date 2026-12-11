@@ -63,3 +63,7 @@
 - **Concepts explained:** The reducer stays pure. The hook handles reading and writing storage.
 - **TODO:** Restore the saved list on initialization and verify that additions and deletions survive a reload.
 - **Skills used:** /log-decision
+
+## 2026-05-09 — Small UI refactor
+
+- **Did:** Simplified the shared `Button` and `Input` components, reused the shared `Units` type in `SearchForm`, made the saved-city check in `App` explicit, and corrected the `CountryItem` folder name.

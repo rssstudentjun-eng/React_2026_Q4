@@ -1,37 +1,22 @@
-import { type InputHTMLAttributes, type ReactNode, type KeyboardEvent } from 'react';
-
-type InputProps = InputHTMLAttributes<HTMLInputElement> & {
-  icon?: ReactNode;
-  onClose?: () => void;
-  changeValue: (value: string) => void;
-  onKeyDown?: (e: KeyboardEvent<HTMLInputElement>) => void;
+type InputProps = {
+  id: string;
   value: string;
+  changeValue: (value: string) => void;
+  onClose?: () => void;
 };
 
-export const Input = ({ onClose, onKeyDown, value, changeValue }: InputProps) => {
-  const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Escape') {
-      onClose?.();
-      return;
-    }
-
-    onKeyDown?.(e);
-
-    if (e.key === 'Enter' && !e.defaultPrevented) {
-      changeValue(value);
-    }
-  };
-
+export function Input({ id, value, changeValue, onClose }: InputProps) {
   return (
-    <div>
-      <input
-        value={value}
-        placeholder="Search city..."
-        onChange={(e) => {
-          changeValue(e.target.value);
-        }}
-        onKeyDown={handleKeyDown}
-      />
-    </div>
+    <input
+      id={id}
+      value={value}
+      placeholder="Search city..."
+      onChange={(event) => changeValue(event.target.value)}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') {
+          onClose?.();
+        }
+      }}
+    />
   );
-};
+}
