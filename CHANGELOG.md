@@ -84,3 +84,13 @@
 - **Verified:** I clicked Trigger test error and saw “Could not display the weather result.” and a Try again button. The search form and saved cities remained accessible.
 - **TODO:** Verify that the boundary logs the test error and add a test for the fallback and retry.
 - **Skills used:** /log-decision
+
+## 2026-05-09 — Weather dashboard tests and coverage
+
+- **Did:** Added tests for search, saved-location actions and refresh, `useLocalStorage`, the saved-locations reducer, and the Error Boundary fallback and retry.
+- **Options considered:** Mock the API module, stub `fetch` with Vitest, or intercept requests with MSW.
+- **Decision & justification:** I stubbed `fetch` for predictable responses without a real network. The application still builds the request URL, so I can check that refreshing Batumi sends Batumi's coordinates and `temperature_unit=fahrenheit`. A fixed mock response alone would hide mistakes in those parameters.
+- **Concepts explained:** An enabled Refresh button confirms that the user can retry. A successful retry also needs an updated temperature and a cleared error. Valid JSON such as `null` or `{}` can still have the wrong shape, and a TypeScript cast does not validate it at runtime.
+- **Verified:** My local V8 report showed 93.83% statements, 85.39% branches, 95.83% functions, and 96.21% lines.
+- **TODO:** Test a successful retry after an HTTP 503. Validate restored storage data and test that `null` and `{}` fall back to the initial state.
+- **Skills used:** /test-ideas, /review, /log-decision
