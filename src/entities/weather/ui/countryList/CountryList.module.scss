@@ -1,0 +1,36 @@
+.countryListWrapper {
+  padding: 40px;
+}
+
+.countryItem {
+  border: 2px solid var(--color-border);
+  background: var(--color-bg-transparent);
+  border-radius: 15px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-direction: column;
+  align-items: center;
+  padding: 15px;
+}
+
+.cityTitle {
+  font-size: 20px;
+}
+
+.cityTemp {
+  font-size: 18px;
+}
+
+.countryList {
+  padding: 20px;
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.countryListTitle {
+  font-size: 30px;
+  text-align: center;
+}
