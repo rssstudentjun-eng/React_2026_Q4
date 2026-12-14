@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import s from './SearchForm.module.scss';
 
 export function ErrorDemoButton() {
   const [shouldThrow, setShouldThrow] = useState(false);
@@ -8,7 +9,7 @@ export function ErrorDemoButton() {
   }
 
   return (
-    <button type="button" onClick={() => setShouldThrow(true)}>
+    <button className={s.inputBtn} type="button" onClick={() => setShouldThrow(true)}>
       Trigger test error
     </button>
   );

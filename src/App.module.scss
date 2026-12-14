@@ -1,0 +1,16 @@
+.main {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  background: var(--color-bg-primary);
+  min-height: 100dvh;
+  padding-top: 200px;
+  color: var(--color-text-primary);
+  font-family: var(--second-family);
+}
+
+.title {
+  font-size: 36px;
+  color: var(--color-white);
+}

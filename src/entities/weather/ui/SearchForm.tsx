@@ -3,6 +3,7 @@ import { Button } from '../../../shared/ui/button/Button.tsx';
 import { Input } from '../../../shared/ui/input/Input.tsx';
 import { UnitsSelector } from './UnitSelector.tsx';
 import type { Units } from '../api/types.ts';
+import s from './SearchForm.module.scss';
 
 type SearchFormProps = {
   onSearch: (city: string, units: Units) => void;
@@ -23,14 +24,16 @@ export function SearchForm({ onSearch }: SearchFormProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className={s.inputWrapper} onSubmit={handleSubmit}>
       <Input
         id="city"
         value={inputValue}
         changeValue={setInputValue}
         onClose={() => setInputValue('')}
       />
-      <Button type="submit">Search</Button>
+      <Button className={s.inputBtn} type="submit">
+        Search
+      </Button>
       <UnitsSelector units={units} onUnitsChange={setUnits} />
     </form>
   );

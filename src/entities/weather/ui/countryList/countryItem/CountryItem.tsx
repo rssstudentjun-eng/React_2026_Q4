@@ -1,6 +1,7 @@
 import type { SavedLocation } from '../../../api/types.ts';
 import { Button } from '../../../../../shared/ui/button/Button.tsx';
 import s from '../CountryList.module.scss';
+import buttonStyles from '../../SearchForm.module.scss';
 import type { Dispatch } from 'react';
 import type { SavedLocationsAction } from '../../../model/savedLocationsReducer.ts';
 import { useLocationRefresh } from '../../../model/useLocationRefresh.ts';
@@ -21,13 +22,14 @@ export function CountryItem({ location, onRemove, dispatch }: CountryItemProps) 
 
   return (
     <li className={s.countryItem}>
-      <p>City: {location.name}</p>
+      <p className={s.cityTitle}>City: {location.name}</p>
       {temperature !== undefined && (
-        <p>
+        <p className={s.cityTemp}>
           Temperature: {temperature.toFixed(1)} {unit}
         </p>
       )}
       <Button
+        className={buttonStyles.inputBtn}
         type="button"
         aria-label={`Delete ${location.name}`}
         onClick={() => onRemove(location.id)}
@@ -35,6 +37,7 @@ export function CountryItem({ location, onRemove, dispatch }: CountryItemProps) 
         Delete
       </Button>
       <Button
+        className={buttonStyles.inputBtn}
         type="button"
         disabled={location.status === 'loading'}
         onClick={() => dispatch({ type: 'refreshStarted', id: location.id })}

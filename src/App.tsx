@@ -1,4 +1,5 @@
 import s from './App.module.scss';
+import styleBtn from '/src/entities/weather/ui/SearchForm.module.scss';
 import { savedLocationsReducer } from './entities/weather/model/savedLocationsReducer.ts';
 import { toSavedLocation } from './entities/weather/model/toSavedLocation.ts';
 import { useWeatherSearch } from './entities/weather/model/useWeatherSearch.ts';
@@ -38,11 +39,15 @@ export function App() {
 
   return (
     <main className={s.main}>
-      <h1>Weather Dashboard</h1>
+      <h1 className={s.title}>Weather Dashboard</h1>
       <SearchForm onSearch={search} />
       <WeatherResult result={result} isLoading={isLoading} error={error}>
         {locationToSave && (
-          <Button type="button" onClick={toggleSavedLocation}>
+          <Button
+            className={`${styleBtn.inputBtn} ${styleBtn.refreshBtn}`}
+            type="button"
+            onClick={toggleSavedLocation}
+          >
             {isSaved ? 'Delete' : 'Save'}
           </Button>
         )}

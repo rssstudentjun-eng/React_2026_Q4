@@ -94,3 +94,12 @@
 - **Verified:** My local V8 report showed 93.83% statements, 85.39% branches, 95.83% functions, and 96.21% lines.
 - **TODO:** Test a successful retry after an HTTP 503. Validate restored storage data and test that `null` and `{}` fall back to the initial state.
 - **Skills used:** /test-ideas, /review, /log-decision
+
+## 2026-05-09 — Dashboard styles and shared button appearance
+
+- **Did:** Updated the dashboard layout and styled the search form, weather result, and saved-location cards.
+- **Options considered:** Reuse the button styles from `SearchForm.module.scss` or move the shared styles into a separate file.
+- **Decision & justification:** I reused the styles from `SearchForm.module.scss` because I wanted most buttons in the project to look the same. I did not add responsive layouts in this step because the task did not explicitly require them.
+- **Concepts explained:** Several components can share a visual style. Keeping that style in a form-specific module makes those components depend on the form's stylesheet.
+- **TODO:** Consider moving the shared button styles into a separate file. Keyboard focus still needs verification.
+- **Skills used:** /review, /log-decision

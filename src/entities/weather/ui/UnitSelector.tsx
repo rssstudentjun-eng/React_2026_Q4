@@ -1,4 +1,5 @@
 import type { Units } from '../api/types.ts';
+import s from './SearchForm.module.scss';
 
 type UnitsSelectorProps = {
   units: Units;
@@ -7,10 +8,8 @@ type UnitsSelectorProps = {
 
 export function UnitsSelector({ units, onUnitsChange }: UnitsSelectorProps) {
   return (
-    <fieldset>
-      <legend>Temperature units</legend>
-
-      <label>
+    <div className={s.unitOptions}>
+      <label className={s.unitOption}>
         <input
           type="radio"
           name="units"
@@ -18,10 +17,10 @@ export function UnitsSelector({ units, onUnitsChange }: UnitsSelectorProps) {
           checked={units === 'metric'}
           onChange={() => onUnitsChange('metric')}
         />
-        °C
+        <span className={s.unitButton}>°C</span>
       </label>
 
-      <label>
+      <label className={s.unitOption}>
         <input
           type="radio"
           name="units"
@@ -29,8 +28,8 @@ export function UnitsSelector({ units, onUnitsChange }: UnitsSelectorProps) {
           checked={units === 'imperial'}
           onChange={() => onUnitsChange('imperial')}
         />
-        °F
+        <span className={s.unitButton}>°F</span>
       </label>
-    </fieldset>
+    </div>
   );
 }

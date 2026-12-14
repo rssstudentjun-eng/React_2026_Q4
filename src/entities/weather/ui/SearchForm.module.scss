@@ -1,0 +1,83 @@
+.inputWrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.inputBtn {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: 15px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s ease;
+  color: var(--color-white);
+  font-size: var(--font-size-medium);
+  background-color: var(--color-bg-accent);
+}
+
+.inputBtn:hover {
+  background-color: var(--color-border);
+  color: var(--color-bg-accent);
+}
+
+.unitOptions {
+  display: flex;
+  gap: 8px;
+}
+
+.unitOption {
+  position: relative;
+}
+
+.unitOption > input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+
+.unitButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: var(--font-size-medium);
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--color-bg-accent);
+  background-color: var(--color-border);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.unitOption > input:checked + .unitButton {
+  background-color: var(--color-bg-accent);
+  color: var(--color-white);
+}
+
+.unitOption > input:focus-visible + .unitButton {
+  outline: 2px solid var(--color-white);
+  outline-offset: 3px;
+}
+
+.errorText {
+  font-size: 18px;
+}
+
+.errorWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.refreshBtn {
+  margin: 20px 0;
+}

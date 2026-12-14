@@ -12,8 +12,10 @@ type CountryListProps = {
 
 export function CountryList({ locations, onRemove, dispatch }: CountryListProps) {
   return (
-    <section aria-labelledby="saved-locations-heading">
-      <h2 id="saved-locations-heading">Saved locations</h2>
+    <section className={s.countryListWrapper} aria-labelledby="saved-locations-heading">
+      <h2 className={s.countryListTitle} id="saved-locations-heading">
+        Saved locations
+      </h2>
       <ul className={s.countryList}>
         {locations.map((location) => (
           <CountryItem

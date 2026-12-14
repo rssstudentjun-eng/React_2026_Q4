@@ -1,3 +1,5 @@
+import s from './Input.module.scss';
+
 type InputProps = {
   id: string;
   value: string;
@@ -8,6 +10,7 @@ type InputProps = {
 export function Input({ id, value, changeValue, onClose }: InputProps) {
   return (
     <input
+      className={s.input}
       id={id}
       value={value}
       placeholder="Search city..."
