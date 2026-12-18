@@ -35,3 +35,12 @@
 - **Concepts explained:** Pagination preserves the other query parameters when it changes `page`. The catalog displays the loading state while the request is pending.
 - **TODO:** Connect search by character name to the URL.
 - **Skills used:** /log-decision
+
+## 2026-12-18 — Character links and nested detail route
+
+- **Did:** Made character items link to `/character/:id`, added an `Outlet` inside `Catalog`, and added a `CharacterDetails` placeholder that displays the selected ID.
+- **Options considered:** See the earlier router and catalog URL state entry.
+- **Decision & justification:** Implemented the previously chosen nested layout. Character links preserve the current query string, which keeps the catalog page in the URL when a detail route opens.
+- **Concepts explained:** The catalog stays mounted while its `Outlet` renders the matched detail route. `useParams` reads the selected character ID from the path.
+- **TODO:** Fetch and display character details, handle loading and errors, and add a close control that preserves the catalog query.
+- **Skills used:** /log-decision

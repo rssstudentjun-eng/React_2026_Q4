@@ -18,6 +18,7 @@ import { BrowserRouter, Route, Routes } from 'react-router';
 import { App } from './App.tsx';
 import { Catalog } from './pages/Catalog.tsx';
 import { About } from './pages/About.tsx';
+import { CharacterDetails } from '../views/characters/character-details/CharacterDetails.tsx';
 
 const rootElement = document.querySelector('#root');
 if (!rootElement) {
@@ -29,7 +30,9 @@ createRoot(rootElement).render(
     <BrowserRouter>
       <Routes>
         <Route element={<App />}>
-          <Route index element={<Catalog />} />
+          <Route path="/" element={<Catalog />}>
+            <Route path="/character/:id" element={<CharacterDetails />} />
+          </Route>
           <Route path="/about" element={<About />} />
         </Route>
       </Routes>

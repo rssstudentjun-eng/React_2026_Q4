@@ -1,4 +1,4 @@
-import { useSearchParams } from 'react-router';
+import { useSearchParams, Outlet } from 'react-router';
 import { useEffect } from 'react';
 import { CharacterList } from '../../views/characters/characters-list/CharacterList.tsx';
 import { useCharacters } from './useCharacters.ts';
@@ -41,6 +41,7 @@ export const Catalog = () => {
       ) : (
         <CharacterList characters={charactersData} />
       )}
+      <Outlet />
     </div>
   );
 };
