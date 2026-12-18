@@ -3,6 +3,5 @@ export const getCharacters = async (page: number) => {
   if (!res.ok) {
     throw new Error(`Couldn't fetch characters: HTTP ${res.status}`);
   }
-  const data = await res.json();
-  return data.results;
+  return await res.json();
 };

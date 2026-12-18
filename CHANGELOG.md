@@ -26,3 +26,12 @@
 - **Concepts explained:** The URL supplies the page number, and `useCharacters` fetches that page and ignores stale responses after the effect is cleaned up.
 - **TODO:** Connect character search to URL parameters and complete the pagination controls.
 - **Skills used:** /log-decision
+
+## 2026-12-18 — Pagination controls and loading indicator
+
+- **Did:** Added Previous and Next controls that update `page` in the URL. Disabled the controls at the first and last pages, and added a loading indicator while the selected page is being fetched.
+- **Options considered:** Place `Pagination` beside the catalog page or group it with the character UI in `views/characters`.
+- **Decision & justification:** I placed `Pagination` in `views/characters/pagination` so it sits next to `CharacterList` and `CharacterItem`.
+- **Concepts explained:** Pagination preserves the other query parameters when it changes `page`. The catalog displays the loading state while the request is pending.
+- **TODO:** Connect search by character name to the URL.
+- **Skills used:** /log-decision

@@ -23,3 +23,8 @@ export type CharacterType = {
   type: string;
   url: string;
 };
+
+export type CharactersResponse = {
+  results: CharacterType[];
+  info: { pages: number };
+};

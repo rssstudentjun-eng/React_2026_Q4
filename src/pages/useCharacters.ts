@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getCharacters } from '../../entities/api/api.ts';
-import type { CharacterType } from './types.ts';
+import type { CharactersResponse } from './types.ts';
 
 type RequestError = {
   page: number;
@@ -8,7 +8,10 @@ type RequestError = {
 };
 
 export const useCharacters = (page: number, isValidPage: boolean) => {
-  const [charactersData, setCharactersData] = useState<CharacterType[]>([]);
+  const [response, setResponse] = useState<{
+    page: number;
+    data: CharactersResponse;
+  } | null>(null);
   const [requestError, setRequestError] = useState<RequestError | null>(null);
 
   useEffect(() => {
@@ -21,7 +24,7 @@ export const useCharacters = (page: number, isValidPage: boolean) => {
         const characters = await getCharacters(page);
 
         if (!ignore) {
-          setCharactersData(characters);
+          setResponse({ page, data: characters });
           setRequestError(null);
         }
       } catch {
@@ -40,5 +43,12 @@ export const useCharacters = (page: number, isValidPage: boolean) => {
 
   const error = isValidPage && requestError?.page === page ? requestError.message : null;
 
-  return { charactersData, error };
+  const currentData = response?.page === page ? response.data : null;
+
+  return {
+    charactersData: currentData?.results ?? [],
+    totalPages: currentData?.info.pages ?? null,
+    error,
+    isLoading: isValidPage && currentData === null && error === null,
+  };
 };
