@@ -17,3 +17,12 @@
 - **Concepts explained:** `Outlet` renders the matched child route inside the shared layout.
 - **TODO:** Add the character detail route and the 404 page.
 - **Skills used:** /log-decision
+
+## 2026-12-18 — Character list and URL-driven pagination
+
+- **Did:** Added the Rick and Morty API request and the `useCharacters` hook. Built out `Catalog` and added `CharacterList` and `CharacterItem` to display character names. The catalog reads `page` through `useSearchParams`, replaces missing or invalid page values with page 1, and updates the URL when Next is clicked.
+- **Options considered:** See the earlier router and URL state entry for the choice between query parameters and path segments.
+- **Decision & justification:** Implemented the previously chosen URL-driven pagination so a shared link can reopen the same catalog page.
+- **Concepts explained:** The URL supplies the page number, and `useCharacters` fetches that page and ignores stale responses after the effect is cleaned up.
+- **TODO:** Connect character search to URL parameters and complete the pagination controls.
+- **Skills used:** /log-decision
