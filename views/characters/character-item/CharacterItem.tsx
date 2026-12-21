@@ -7,7 +7,6 @@ type CharacterItemProps = {
 
 export const CharacterItem = ({ character }: CharacterItemProps) => {
   const { search } = useLocation();
-
   return (
     <p>
       <Link
@@ -16,7 +15,6 @@ export const CharacterItem = ({ character }: CharacterItemProps) => {
         }}
         to={{ pathname: `/character/${character.id}`, search }}
       >
-        {' '}
         {character.name}
       </Link>
     </p>

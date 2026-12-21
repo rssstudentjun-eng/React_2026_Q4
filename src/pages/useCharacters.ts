@@ -4,12 +4,14 @@ import type { CharactersResponse } from './types.ts';
 
 type RequestError = {
   page: number;
+  search: string;
   message: string;
 };
 
-export const useCharacters = (page: number, isValidPage: boolean) => {
+export const useCharacters = (page: number, isValidPage: boolean, search: string) => {
   const [response, setResponse] = useState<{
     page: number;
+    search: string;
     data: CharactersResponse;
   } | null>(null);
   const [requestError, setRequestError] = useState<RequestError | null>(null);
@@ -21,15 +23,15 @@ export const useCharacters = (page: number, isValidPage: boolean) => {
 
     async function loadCharacters() {
       try {
-        const characters = await getCharacters(page);
+        const characters = await getCharacters(page, search);
 
         if (!ignore) {
-          setResponse({ page, data: characters });
+          setResponse({ page, search, data: characters });
           setRequestError(null);
         }
       } catch {
         if (!ignore) {
-          setRequestError({ page, message: "Couldn't load characters." });
+          setRequestError({ page, search, message: "Couldn't load characters." });
         }
       }
     }
@@ -39,11 +41,14 @@ export const useCharacters = (page: number, isValidPage: boolean) => {
     return () => {
       ignore = true;
     };
-  }, [isValidPage, page]);
+  }, [isValidPage, page, search]);
 
-  const error = isValidPage && requestError?.page === page ? requestError.message : null;
+  const error =
+    isValidPage && requestError?.page === page && requestError.search === search
+      ? requestError.message
+      : null;
 
-  const currentData = response?.page === page ? response.data : null;
+  const currentData = response?.page === page && response.search === search ? response.data : null;
 
   return {
     charactersData: currentData?.results ?? [],

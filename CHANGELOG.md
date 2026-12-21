@@ -44,3 +44,12 @@
 - **Concepts explained:** The catalog stays mounted while its `Outlet` renders the matched detail route. `useParams` reads the selected character ID from the path.
 - **TODO:** Fetch and display character details, handle loading and errors, and add a close control that preserves the catalog query.
 - **Skills used:** /log-decision
+
+## 2026-12-21 — Character details, SCSS, and search input
+
+- **Did:** Added Sass as a development dependency and an SCSS module for the character card. `CharacterDetails` now fetches the selected character by ID, shows a loading message, and displays the character's name, species, and image. The close link preserves the catalog query string. Added `InputBlock` for searching by character name.
+- **Options considered:** See the earlier router and catalog URL state entry for the URL-backed search decision.
+- **Decision & justification:** Implemented the previously chosen URL-backed search so a shared link can restore the catalog view.
+- **Concepts explained:** Submitting a search updates the `search` query parameter, resets `page` to `1`, and loads the matching characters.
+- **TODO:** Show an error state when the character detail request fails.
+- **Skills used:** /log-decision
