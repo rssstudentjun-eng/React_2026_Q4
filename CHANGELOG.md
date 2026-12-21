@@ -74,3 +74,20 @@
 - **Concepts explained:** Test visible page content and URL changes as a result of user actions.
 - **TODO:** Choose how to mock the network and organize the E2E specs. Cover search and the 404 flow in the E2E suite.
 - **Skills used:** /test-ideas, /log-decision
+
+## 2026-12-21 — Playwright end-to-end tests
+
+- **Did:** Added four Playwright scenarios in `e2e/example.spec.ts`: moving between catalog pages, opening and closing a character card while keeping page 2 selected, searching from page 2 and returning to page 1, and returning to the catalog from the 404 page.
+- **Options considered:** Discussed inline locators and page object helpers during test planning.
+- **Decision & justification:** The tests use inline locators and the live API. The reasons for those choices have yet to be recorded.
+- **Concepts explained:** The tests check both URL changes and the content a user sees after navigation.
+- **Skills used:** /log-decision
+
+## 2026-12-21 — Why these E2E scenarios were chosen
+
+- **Did:** Documented what each of the four Playwright scenarios verifies.
+- **Options considered:** See the earlier test scenario priorities and Playwright entries.
+- **Decision & justification:** I chose these scenarios because I want to check that the URL matches what the user sees. Playwright lets me verify both in a browser against the built app.
+- **Concepts explained:** Next and Previous update the URL and the visible list. Opening a character shows the selected name alongside the list, and closing the card keeps page 2 selected. Searching from page 2 places the query in the URL, resets pagination to page 1, and shows matching results. Opening an unknown URL directly shows the 404 message and a link back to the catalog.
+- **TODO:** Record the reasons for using inline locators and the live API.
+- **Skills used:** /log-decision
