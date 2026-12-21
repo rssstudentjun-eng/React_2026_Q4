@@ -19,6 +19,7 @@ import { App } from './App.tsx';
 import { Catalog } from './pages/Catalog.tsx';
 import { About } from './pages/About.tsx';
 import { CharacterDetails } from '../views/characters/character-details/CharacterDetails.tsx';
+import { NotFound } from './pages/NotFound.tsx';
 
 const rootElement = document.querySelector('#root');
 if (!rootElement) {
@@ -34,6 +35,7 @@ createRoot(rootElement).render(
             <Route path="/character/:id" element={<CharacterDetails />} />
           </Route>
           <Route path="/about" element={<About />} />
+          <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
     </BrowserRouter>

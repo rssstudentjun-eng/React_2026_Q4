@@ -59,3 +59,9 @@
 - **Did:** Added a project description, author information with a GitHub profile link, and a link to the RS School React course on the About page. Extracted URL parameter handling from `Catalog` into `useCatalogParams`.
 - **Concepts explained:** `useCatalogParams` reads `page` and `search` from the URL, normalizes missing or invalid page values, and resets the page to `1` when a search is submitted.
 - **Skills used:** /log-decision
+
+## 2026-12-21 — 404 page and fallback route
+
+- **Did:** Added a `NotFound` page with a clear 404 message and a link back to the catalog. Registered it as the `*` route inside the shared layout.
+- **Concepts explained:** React Router renders the wildcard route when the URL does not match any of the defined page routes.
+- **Skills used:** /log-decision
