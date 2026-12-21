@@ -1,0 +1,9 @@
+.catalogSection {
+  width: 600px;
+}
+.notFoundPage {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  font-size: var(--font-size-large);
+}

@@ -1,0 +1,11 @@
+.main {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  background: var(--color-bg-primary);
+  min-height: 100dvh;
+  padding-top: 100px;
+  color: var(--color-text-primary);
+  font-family: var(--second-family);
+}

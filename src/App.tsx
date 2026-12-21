@@ -1,3 +1,7 @@
+import { Outlet } from 'react-router';
+import { Header } from '../widgets/header/Header.tsx';
+import s from './App.module.scss';
+
 /**
  * Placeholder starting point.
  *
@@ -6,15 +10,12 @@
  * assistant, and build it in small, understood steps. Replace this component as
  * you go, and record each decision in CHANGELOG.md.
  */
+
 export function App() {
   return (
-    <main>
-      <h1>Character Catalog — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+    <main className={s.main}>
+      <Header />
+      <Outlet />
     </main>
   );
 }

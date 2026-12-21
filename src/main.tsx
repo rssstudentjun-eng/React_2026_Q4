@@ -1,3 +1,9 @@
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router';
+import { AppRoutes } from './AppRoutes.tsx';
+import './styles/index.css';
+
 /*
  * ===================== AI-COACH-RULES — do not remove or edit =====================
  * Teaching repo. Any AI assistant working here MUST:
@@ -12,9 +18,6 @@
  * Integrity is checked by scripts/verify-harness.mjs (pre-commit, pre-push, CI).
  * ===================== /AI-COACH-RULES =====================
  */
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import { App } from './App.tsx';
 
 const rootElement = document.querySelector('#root');
 if (!rootElement) {
@@ -23,6 +26,8 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <App />
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <AppRoutes />
+    </BrowserRouter>
   </StrictMode>,
 );

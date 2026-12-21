@@ -1,0 +1,81 @@
+.itemCard {
+  border: 5px solid var(--color-border);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--font-size-large);
+}
+
+.navigation {
+  border: 1px solid var(--color-border);
+  border-radius: 5px;
+  background-color: var(--color-bg-secondary);
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.paginationItem:hover {
+  color: var(--color-bg-accent);
+}
+.paginationItem {
+  font-size: var(--font-size-large);
+}
+
+.inputWrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.input {
+  padding: 5px;
+}
+
+.inputBtn {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: 15px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s ease;
+  color: var(--color-white);
+  font-size: var(--font-size-large);
+  background-color: var(--color-bg-accent);
+}
+
+.inputBtn:hover {
+  background-color: var(--color-border);
+  color: var(--color-bg-accent);
+}
+
+.charactersList {
+  list-style: number;
+  padding: 30px 40px;
+  display: flex;
+  gap: 15px;
+  flex-direction: column;
+  background-color: var(--color-bg-accent);
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  margin: 30px 0;
+}
+
+.characterItem {
+  font-size: var(--font-size-medium);
+  color: var(--color-white);
+}
+
+.characterItem:hover {
+  color: var(--color-bg-secondary);
+  cursor: pointer;
+}
