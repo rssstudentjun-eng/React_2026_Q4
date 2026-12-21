@@ -65,3 +65,12 @@
 - **Did:** Added a `NotFound` page with a clear 404 message and a link back to the catalog. Registered it as the `*` route inside the shared layout.
 - **Concepts explained:** React Router renders the wildcard route when the URL does not match any of the defined page routes.
 - **Skills used:** /log-decision
+
+## 2026-12-21 — Test scenario priorities
+
+- **Did:** Set the order for the first three test scenarios.
+- **Options considered:** Discussed route navigation, pagination, character details, search, and the 404 page across Vitest with React Testing Library and Playwright. See the testing links in `docs/README.md`.
+- **Decision & justification:** I will test navigation between pages first, then catalog pagination, and finally opening and closing a character card. The reason for this order remains open.
+- **Concepts explained:** Test visible page content and URL changes as a result of user actions.
+- **TODO:** Choose how to mock the network and organize the E2E specs. Cover search and the 404 flow in the E2E suite.
+- **Skills used:** /test-ideas, /log-decision
