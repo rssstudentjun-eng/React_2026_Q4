@@ -1,0 +1,10 @@
+.navList {
+  display: flex;
+  justify-content: space-around;
+  font-size: var(--font-size-large);
+  gap: 15px;
+  margin-bottom: 40px;
+}
+.navItem:hover {
+  color: var(--color-bg-accent);
+}

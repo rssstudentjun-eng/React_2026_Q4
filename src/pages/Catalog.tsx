@@ -4,6 +4,7 @@ import { useCharacters } from './useCharacters.ts';
 import { Pagination } from '../../views/characters/pagination/Pagination.tsx';
 import { InputBlock } from '../../views/characters/input-block/InputBlock.tsx';
 import { useCatalogParams } from './useCatalogParams.ts';
+import s from '../styles/Pages.module.scss';
 
 export const Catalog = () => {
   const { page, pageNumber, isValidPage, search, searchParams, setSearchParams, handleSearch } =
@@ -16,7 +17,7 @@ export const Catalog = () => {
   );
 
   return (
-    <div>
+    <section className={s.catalogSection}>
       <p>Page: {page}</p>
       {isValidPage && totalPages !== null && !error && (
         <div>
@@ -37,6 +38,6 @@ export const Catalog = () => {
         <CharacterList characters={charactersData} />
       )}
       <Outlet />
-    </div>
+    </section>
   );
 };

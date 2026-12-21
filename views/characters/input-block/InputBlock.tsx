@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import s from '../Character.module.scss';
 
 export const InputBlock = ({ onSearch }: { onSearch: (value: string) => void }) => {
   const [inputValue, setInputValue] = useState('');
@@ -8,13 +9,16 @@ export const InputBlock = ({ onSearch }: { onSearch: (value: string) => void }) 
   };
 
   return (
-    <div>
+    <div className={s.inputWrapper}>
       <input
+        className={s.input}
         value={inputValue}
         onChange={(e) => setInputValue(e.target.value)}
         placeholder="Search characters..."
       />
-      <button onClick={inputChangeHandler}>Search</button>
+      <button className={s.inputBtn} onClick={inputChangeHandler}>
+        Search
+      </button>
     </div>
   );
 };

@@ -38,7 +38,7 @@ export const CharacterDetails = () => {
 
   return (
     <div className={s.itemCard}>
-      <button>
+      <button className={s.inputBtn}>
         <Link to={{ pathname: '/', search }}>Close Card</Link>
       </button>
       <p>Name: {character.name}</p>

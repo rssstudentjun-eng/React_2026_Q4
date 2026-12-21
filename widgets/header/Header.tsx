@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import s from './Header.module.scss';
 
 export const Header = () => {
   const navigationItems = [
@@ -8,9 +9,9 @@ export const Header = () => {
 
   return (
     <header>
-      <ul>
+      <ul className={s.navList}>
         {navigationItems.map((item) => (
-          <li key={item.path}>
+          <li key={item.path} className={s.navItem}>
             <Link to={item.path}>{item.label}</Link>
           </li>
         ))}

@@ -1,5 +1,6 @@
 import { Outlet } from 'react-router';
 import { Header } from '../widgets/header/Header.tsx';
+import s from './App.module.scss';
 
 /**
  * Placeholder starting point.
@@ -9,9 +10,10 @@ import { Header } from '../widgets/header/Header.tsx';
  * assistant, and build it in small, understood steps. Replace this component as
  * you go, and record each decision in CHANGELOG.md.
  */
+
 export function App() {
   return (
-    <main>
+    <main className={s.main}>
       <Header />
       <Outlet />
     </main>

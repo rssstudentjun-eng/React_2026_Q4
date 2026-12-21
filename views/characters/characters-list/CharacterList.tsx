@@ -1,5 +1,6 @@
 import type { CharacterType } from '../../../src/pages/types.ts';
 import { CharacterItem } from '../character-item/CharacterItem.tsx';
+import s from '../Character.module.scss';
 
 type CharacterListProps = {
   characters: CharacterType[];
@@ -7,7 +8,7 @@ type CharacterListProps = {
 
 export const CharacterList = ({ characters }: CharacterListProps) => {
   return (
-    <ul>
+    <ul className={s.charactersList}>
       {characters.map((character) => (
         <li key={character.id}>
           <CharacterItem character={character} />

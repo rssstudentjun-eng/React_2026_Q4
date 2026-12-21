@@ -91,3 +91,9 @@
 - **Concepts explained:** Next and Previous update the URL and the visible list. Opening a character shows the selected name alongside the list, and closing the card keeps page 2 selected. Searching from page 2 places the query in the URL, resets pagination to page 1, and shows matching results. Opening an unknown URL directly shows the 404 message and a link back to the catalog.
 - **TODO:** Record the reasons for using inline locators and the live API.
 - **Skills used:** /log-decision
+
+## 2026-12-21 — Global CSS reset and catalog styling
+
+- **Did:** Added a global CSS reset and base styles in `src/styles/index.css` and imported it in `src/main.tsx`. Added SCSS module styles for the app layout, header navigation, character list and details, search controls, pagination, About page, and 404 page.
+- **Concepts explained:** The entry-point import applies the CSS reset across all routes. SCSS modules keep page and component classes scoped.
+- **Skills used:** /log-decision

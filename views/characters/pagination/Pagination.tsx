@@ -1,3 +1,5 @@
+import s from '../Character.module.scss';
+
 type PaginationProps = {
   searchParams: URLSearchParams;
   setSearchParams: (params: URLSearchParams) => void;
@@ -18,11 +20,17 @@ export const Pagination = ({
   };
 
   return (
-    <nav aria-label="Pagination">
-      <button type="button" disabled={pageNumber <= 1} onClick={() => changePage(pageNumber - 1)}>
+    <nav className={s.navigation} aria-label="Pagination">
+      <button
+        className={s.paginationItem}
+        type="button"
+        disabled={pageNumber <= 1}
+        onClick={() => changePage(pageNumber - 1)}
+      >
         Previous
       </button>
       <button
+        className={s.paginationItem}
         type="button"
         disabled={pageNumber >= totalPages}
         onClick={() => changePage(pageNumber + 1)}
