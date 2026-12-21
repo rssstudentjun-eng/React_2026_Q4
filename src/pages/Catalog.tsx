@@ -1,45 +1,16 @@
-import { useSearchParams, Outlet } from 'react-router';
-import { useEffect } from 'react';
+import { Outlet } from 'react-router';
 import { CharacterList } from '../../views/characters/characters-list/CharacterList.tsx';
 import { useCharacters } from './useCharacters.ts';
 import { Pagination } from '../../views/characters/pagination/Pagination.tsx';
 import { InputBlock } from '../../views/characters/input-block/InputBlock.tsx';
+import { useCatalogParams } from './useCatalogParams.ts';
 
 export const Catalog = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
-
-  const pageFromUrl = searchParams.get('page');
-  const page = pageFromUrl ?? '1';
-
-  const pageNumber = Number(pageFromUrl);
-  const isValidPage = Number.isInteger(pageNumber) && pageNumber >= 1;
-
-  const search = searchParams.get('search')?.trim() ?? '';
-
-  const handleSearch = (value: string) => {
-    const nextParams = new URLSearchParams(searchParams);
-    const name = value.trim();
-
-    if (name) {
-      nextParams.set('search', name);
-    } else {
-      nextParams.delete('search');
-    }
-
-    nextParams.set('page', '1');
-    setSearchParams(nextParams);
-  };
-
-  useEffect(() => {
-    if (!isValidPage) {
-      const nextParams = new URLSearchParams(searchParams);
-      nextParams.set('page', '1');
-      setSearchParams(nextParams, { replace: true });
-    }
-  }, [searchParams, setSearchParams, isValidPage]);
+  const { page, pageNumber, isValidPage, search, searchParams, setSearchParams, handleSearch } =
+    useCatalogParams();
 
   const { charactersData, totalPages, error, isLoading } = useCharacters(
-    Number(page),
+    pageNumber,
     isValidPage,
     search,
   );

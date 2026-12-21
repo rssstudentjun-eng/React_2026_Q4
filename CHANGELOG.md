@@ -53,3 +53,9 @@
 - **Concepts explained:** Submitting a search updates the `search` query parameter, resets `page` to `1`, and loads the matching characters.
 - **TODO:** Show an error state when the character detail request fails.
 - **Skills used:** /log-decision
+
+## 2026-12-21 — About content and catalog URL parameter refactor
+
+- **Did:** Added a project description, author information with a GitHub profile link, and a link to the RS School React course on the About page. Extracted URL parameter handling from `Catalog` into `useCatalogParams`.
+- **Concepts explained:** `useCatalogParams` reads `page` and `search` from the URL, normalizes missing or invalid page values, and resets the page to `1` when a search is submitted.
+- **Skills used:** /log-decision
