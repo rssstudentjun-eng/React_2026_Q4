@@ -1,9 +1,9 @@
-import shopItems from '../../src/data/products.json';
-import { ShopItem } from './shop-item/ShopItem';
+import shopItems from '../../data/products.json';
+import { ShopItem } from './shop-item/ShopItem.tsx';
 
 export const ShopItemsList = () => {
   return (
-    <ul>
+    <ul aria-label="Products">
       {shopItems.map((item) => (
         <li key={item.id}>
           <ShopItem item={item} />

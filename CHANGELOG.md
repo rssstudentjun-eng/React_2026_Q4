@@ -48,3 +48,12 @@
 - **Decision & justification:** I kept my original choice of storing the full product and its quantity because the assignment does not prescribe a specific cart item structure.
 - **Concepts explained:** A cart can retain the price at the time of selection or use the current catalog price.
 - **TODO:** Define the product and cart item types.
+
+## 2026-12-24 — Cart reducers and basic shop components
+
+- **Did:** Added Redux Toolkit reducers to add and remove items, clear the cart, and change item quantities. Added the initial `Cart`, `CartItem`, `ShopItemsList`, and `ShopItem` components. The product list reads from `products.json`.
+- **Options considered:** See the earlier entries on the state library and cart item structure.
+- **Decision & justification:** Implemented the previously chosen Redux Toolkit cart structure, with full product data and a quantity in each array entry.
+- **Concepts explained:** Adding the same product increases its existing quantity. Quantity stays at or above one, and a separate action removes the item.
+- **TODO:** Add the cart summary with item count and total price.
+- **Skills used:** /log-decision

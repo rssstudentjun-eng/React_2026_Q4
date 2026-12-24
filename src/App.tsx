@@ -1,4 +1,5 @@
-import { ShopItemsList } from '../views/shop-items-list/ShopItemsList.tsx';
+import { ShopItemsList } from './views/shop-items-list/ShopItemsList.tsx';
+import { Cart } from './views/cart/Cart.tsx';
 
 /**
  * Placeholder starting point.
@@ -12,6 +13,7 @@ export function App() {
   return (
     <main>
       <ShopItemsList />
+      <Cart />
     </main>
   );
 }
