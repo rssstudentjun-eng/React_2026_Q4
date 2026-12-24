@@ -1,1 +1,50 @@
 # Decision log — Mini-shop (Task 3)
+
+## 2026-12-23 — State management library
+
+- **Did:** Chose Redux Toolkit for the Mini-shop store.
+- **Options considered:** Redux Toolkit and Zustand. Compared store structure, selective subscriptions, and testing. See Questions to weigh in `docs/state-management.md`.
+- **Decision & justification:** I chose Redux Toolkit because I have more experience with it and prefer its structured approach and consistent architecture.
+- **Concepts explained:** Both libraries support selective subscriptions. Redux Toolkit pairs with RTK Query for Task 4, and Zustand pairs with TanStack Query.
+- **TODO:** Decide which data the store should hold, what a cart item should contain, and which values selectors should derive.
+- **Skills used:** /log-decision
+
+## 2026-12-23 — Product data source
+
+- **Did:** Selected the catalog data source.
+- **Options considered:** FakeStore API and local `products.json`. Compared initial requests, loading states, and network error handling.
+- **Decision & justification:** I chose local `products.json` because it requires me to write less code.
+- **Concepts explained:** A static JSON import makes products available at startup. Loading JSON with `fetch` is asynchronous even when the file is served locally.
+- **TODO:** Decide how the cart will reference products.
+
+## 2026-12-23 — Catalog and cart state
+
+- **Did:** Defined the responsibilities of the catalog and the Redux store.
+- **Options considered:** A single `cartSlice` or separate `productsSlice` and `cartSlice`. Considered product updates, actions, and subscriptions. See `docs/state-management.md`.
+- **Decision & justification:** I chose to use only `cartSlice` because the products in `products.json` will stay unchanged. The cart can read names and prices from the catalog.
+- **Concepts explained:** A selector can match a cart item to a catalog product by ID.
+- **TODO:** Define the cart item fields and decide how to handle missing products after a reload.
+
+## 2026-12-23 — Cart item collection
+
+- **Did:** Chose how to organize cart items in Redux.
+- **Options considered:** An array or an object keyed by product ID. Considered adding, removing, updating, and selecting individual items.
+- **Decision & justification:** I chose an array for cart items. My reason is still to be recorded.
+- **Concepts explained:** A selector can look up the quantity of a single product by ID.
+- **TODO:** Record the reason for choosing an array.
+
+## 2026-12-23 — Cart item fields and array rationale
+
+- **Did:** Clarified the collection choice and revised the plan for product details in the cart.
+- **Options considered:** Store a product ID and quantity or keep all product fields alongside the quantity. Considered how the cart gets names and prices after a reload.
+- **Decision & justification:** I chose an array because I find it easier to work with. I also chose to keep all product fields in each cart item. The reason for keeping all fields is still open.
+- **Concepts explained:** A saved product snapshot can retain an older price if the catalog changes.
+- **TODO:** Explain why each cart item should include all product fields.
+
+## 2026-12-23 — Confirmed cart item structure
+
+- **Did:** Confirmed which fields each item in the cart array will contain.
+- **Options considered:** A full product with quantity or a product ID with quantity. Compared storage size, catalog lookups, and how price changes affect saved items.
+- **Decision & justification:** I kept my original choice of storing the full product and its quantity because the assignment does not prescribe a specific cart item structure.
+- **Concepts explained:** A cart can retain the price at the time of selection or use the current catalog price.
+- **TODO:** Define the product and cart item types.
