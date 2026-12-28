@@ -1,3 +1,9 @@
+import { ShopItemsList } from './views/shop-items-list/ShopItemsList.tsx';
+import { Cart } from './views/cart/Cart.tsx';
+import { Header } from './views/header/Header.tsx';
+import { useContext } from 'react';
+import { ThemeContext } from './views/header/theme/theme-provider/ThemeProvider.tsx';
+
 /**
  * Placeholder starting point.
  *
@@ -7,14 +13,19 @@
  * record each decision in CHANGELOG.md.
  */
 export function App() {
+  const themeContext = useContext(ThemeContext);
+
+  if (themeContext === null) {
+    throw new Error('Header must be rendered inside ThemeProvider');
+  }
+
+  const { theme } = themeContext;
+
   return (
-    <main>
-      <h1>Mini-shop — start here</h1>
-      <p>
-        Open <code>docs/TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>AGENTS.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+    <main className={`app app--${theme}`}>
+      <Header />
+      <ShopItemsList />
+      <Cart />
     </main>
   );
 }

@@ -19,11 +19,15 @@
     "verify:harness": "node scripts/verify-harness.mjs",
     "instructions:sync": "node scripts/sync-instructions.mjs",
     "prepare": "husky",
-    "preinstall": "npx only-allow pnpm"
+    "preinstall": "npx only-allow pnpm",
+    "check": "pnpm format:fix && pnpm format && pnpm lint && pnpm build && pnpm test"
   },
   "dependencies": {
+    "@reduxjs/toolkit": "^2.16.0",
+    "clsx": "^2.1.1",
     "react": "^19.3.0",
-    "react-dom": "^19.3.0"
+    "react-dom": "^19.3.0",
+    "react-redux": "^9.3.2"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",
@@ -38,6 +42,7 @@
     "jsdom": "^30.0.1",
     "oxfmt": "^0.67.0",
     "oxlint": "^1.82.0",
+    "sass": "^2.3.0",
     "typescript": "^7.0.2",
     "vite": "^8.3.0",
     "vitest": "^5.0.0"
