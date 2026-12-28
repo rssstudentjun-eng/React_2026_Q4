@@ -4,6 +4,7 @@ import {
   removeItem,
 } from '../../../features/cart/cartSlice.ts';
 import { useDispatch } from 'react-redux';
+import s from '../Cart.module.scss';
 
 type CartItemProps = {
   item: CartItemType;
@@ -21,16 +22,20 @@ export const CartItem = ({ item }: CartItemProps) => {
   };
 
   return (
-    <>
-      <p>{item.title}</p>
-      <p>quantity: {item.quantity}</p>
-      <div>
-        <button disabled={item.quantity === 1} onClick={descQuantity}>
+    <div className={s.itemWrapper}>
+      <p className={s.itemInfo}>{item.title}</p>
+      <p className={s.itemInfo}>quantity: {item.quantity}</p>
+      <div className={s.btnWrapper}>
+        <button className={s.cartBtn} disabled={item.quantity === 1} onClick={descQuantity}>
           -
         </button>
-        <button onClick={incQuantity}>+</button>
-        <button onClick={() => dispatch(removeItem(item.id))}>Remove item from cart</button>
+        <button className={s.cartBtn} onClick={incQuantity}>
+          +
+        </button>
       </div>
-    </>
+      <button className={s.cartBtn} onClick={() => dispatch(removeItem(item.id))}>
+        Remove item from cart
+      </button>
+    </div>
   );
 };

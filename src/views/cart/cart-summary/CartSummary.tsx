@@ -1,5 +1,6 @@
 import { useSelector } from 'react-redux';
 import type { RootState } from '../../../store.ts';
+import s from '../../header/Header.module.scss';
 
 export const CartSummary = () => {
   const cartItems = useSelector((state: RootState) => state.cart);
@@ -8,9 +9,9 @@ export const CartSummary = () => {
   const finalQuantity = cartItems.reduce((acc, item) => acc + item.quantity, 0);
 
   return (
-    <div>
-      <p>Items quantity: {finalQuantity}</p>
-      <p>Final price: {orderSum}$</p>
+    <div className={s.orderSummaryWrapper}>
+      <p className={s.orderItem}>Items quantity: {finalQuantity}</p>
+      <p className={s.orderItem}>Final price: {orderSum}$</p>
     </div>
   );
 };

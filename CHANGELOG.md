@@ -86,3 +86,8 @@
 - **Did:** Added Vitest and React Testing Library tests for cart updates and totals, adding the same product twice without creating a duplicate row, restoring cart items from `localStorage`, and switching between light and dark themes while saving the selection.
 - **Concepts explained:** The reducer test checks the resulting cart state directly. The component tests check what the user sees after changing the cart or switching the theme.
 - **Skills used:** /log-decision
+
+## 2026-12-28 — Mini-shop UI styles
+
+- **Did:** Added SCSS module styles for the header, cart summary, cart items and controls, and product list. Updated product cards to show prices and use product images as backgrounds.
+- **Skills used:** /log-decision
