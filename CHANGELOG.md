@@ -80,3 +80,9 @@
 - **Did:** Added `localStorage` persistence for cart items and the selected theme. Redux loads the cart as preloaded state and saves it through a store subscription. `ThemeProvider` reads the saved theme when it initializes and writes it from an effect when the theme changes.
 - **Concepts explained:** Restoring both values during initialization lets the app use the saved cart and theme on the first render after a reload. The defaults are an empty cart and the light theme.
 - **Skills used:** /log-decision
+
+## 2026-12-28 — Unit tests for the cart and theme
+
+- **Did:** Added Vitest and React Testing Library tests for cart updates and totals, adding the same product twice without creating a duplicate row, restoring cart items from `localStorage`, and switching between light and dark themes while saving the selection.
+- **Concepts explained:** The reducer test checks the resulting cart state directly. The component tests check what the user sees after changing the cart or switching the theme.
+- **Skills used:** /log-decision
