@@ -66,3 +66,11 @@
 - **Concepts explained:** The total quantity sums the item quantities. The total price sums each unit price multiplied by its quantity. Both values are derived from the cart items.
 - **TODO:** Record the Context versus Redux rationale, add accessible names to the theme buttons, and test theme switching and cart totals.
 - **Skills used:** /log-decision
+
+## 2026-12-28 — Context and Redux Toolkit rationale
+
+- **Did:** Documented why the theme uses React Context and the cart uses Redux Toolkit in [README.md](./README.md#why-the-theme-uses-context-and-the-cart-uses-redux).
+- **Options considered:** React Context and Redux Toolkit for shared state.
+- **Decision & justification:** I used Context for the theme because it rarely changes and is shared across the app. The header and `App` can access it without passing props through intermediate components. I used Redux Toolkit for the cart because several components read or update it, and separate actions make additions, removals, and quantity changes easy to follow.
+- **Concepts explained:** Product buttons dispatch cart actions, and `CartSummary` reads the cart through a selector to calculate total quantity and price.
+- **Skills used:** /log-decision

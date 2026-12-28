@@ -12,6 +12,12 @@ A pre-configured starter for **Task 3** of the RS School React course (AI era). 
   `CLAUDE.md`).
 - 📝 **Your decision log:** [`CHANGELOG.md`](./CHANGELOG.md) — **mandatory** (missing = -90 points).
 
+## Why the theme uses Context and the cart uses Redux
+
+**Theme (React Context).** I used Context for the theme because it is shared across the whole app and rarely changes. The header lets the user switch themes, and App reads the current theme to apply the right colors. Both get the value from the same place without passing it through props.
+
+**Cart (Redux Toolkit).** I used Redux for the cart because several components need to read or update it. The product buttons use useDispatch to add items, and the cart summary uses useSelector to read the items and calculate the total quantity and price. Adding, removing, and changing quantities each have their own action, so it is easy to see how the cart changes.
+
 ## How to use this repo
 
 1. **Create your own repository from the `rs-react-setup` template:** on GitHub, click **Use this template →
