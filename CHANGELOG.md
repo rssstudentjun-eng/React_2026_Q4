@@ -91,3 +91,12 @@
 
 - **Did:** Added SCSS module styles for the header, cart summary, cart items and controls, and product list. Updated product cards to show prices and use product images as backgrounds.
 - **Skills used:** /log-decision
+
+## 2026-12-28 — End-to-end tests
+
+- **Did:** Added Playwright E2E tests for adding a product to the cart, changing product quantity, restoring the cart after a page reload, and toggling the theme.
+- **Options considered:** Tested the main user journeys as separate independent scenarios. Used a reload to verify persistence because the current application has no navigation between separate pages; kept the tests without extra page-object abstractions because the project is small.
+- **Decision & justification:** I chose these scenarios because they cover the main user flows required by Task 3: cart interaction, Redux state updates reflected in the UI, `localStorage` persistence with Redux rehydration, and theme changes through React Context. Separate tests make failures easier to identify and allow independent execution.
+- **Concepts explained:** E2E tests verify user-visible behavior in the browser across the UI and application state layers, rather than testing Redux or Context implementation details directly.
+- **TODO:** Keep the E2E suite deterministic and run it against the built application before submission.
+- **Skills used:** /log-decision
