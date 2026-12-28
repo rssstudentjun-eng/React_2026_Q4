@@ -74,3 +74,9 @@
 - **Decision & justification:** I used Context for the theme because it rarely changes and is shared across the app. The header and `App` can access it without passing props through intermediate components. I used Redux Toolkit for the cart because several components read or update it, and separate actions make additions, removals, and quantity changes easy to follow.
 - **Concepts explained:** Product buttons dispatch cart actions, and `CartSummary` reads the cart through a selector to calculate total quantity and price.
 - **Skills used:** /log-decision
+
+## 2026-12-28 — Cart and theme persistence
+
+- **Did:** Added `localStorage` persistence for cart items and the selected theme. Redux loads the cart as preloaded state and saves it through a store subscription. `ThemeProvider` reads the saved theme when it initializes and writes it from an effect when the theme changes.
+- **Concepts explained:** Restoring both values during initialization lets the app use the saved cart and theme on the first render after a reload. The defaults are an empty cart and the light theme.
+- **Skills used:** /log-decision
