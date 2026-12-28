@@ -57,3 +57,12 @@
 - **Concepts explained:** Adding the same product increases its existing quantity. Quantity stays at or above one, and a separate action removes the item.
 - **TODO:** Add the cart summary with item count and total price.
 - **Skills used:** /log-decision
+
+## 2026-12-28 — Theme switching and cart totals
+
+- **Did:** Added light and dark themes through `ThemeProvider` and a switch in `Header`. Connected the global stylesheet and applied the theme via a class on `App`. Added `CartSummary` to `Header` to show the total quantity and price. Updated the existing product-list test to render inside `ThemeProvider`, added `clsx` for theme button styles, and disabled the optional `@parcel/watcher` install script.
+- **Options considered:** Calculate cart totals in the summary component or in Redux selectors. Place the summary inside `Cart` or in the shared header.
+- **Decision & justification:** The current implementation calculates totals in `CartSummary` and renders it in `Header`. The reasons for that placement and for the Context versus Redux split are still open.
+- **Concepts explained:** The total quantity sums the item quantities. The total price sums each unit price multiplied by its quantity. Both values are derived from the cart items.
+- **TODO:** Record the Context versus Redux rationale, add accessible names to the theme buttons, and test theme switching and cart totals.
+- **Skills used:** /log-decision

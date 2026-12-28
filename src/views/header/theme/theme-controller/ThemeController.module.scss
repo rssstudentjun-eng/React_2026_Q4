@@ -1,0 +1,28 @@
+.themeControllerWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-secondary);
+  border-radius: 20px;
+  padding: 4px;
+  height: 34px;
+  gap: 5px;
+}
+
+.themeButton {
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.themeButton.active {
+  background-color: var(--color-bg-accent);
+  color: var(--color-white);
+}
