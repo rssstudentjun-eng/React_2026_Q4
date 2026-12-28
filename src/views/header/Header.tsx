@@ -15,7 +15,7 @@ export const Header = () => {
 
   return (
     <header className={s.header}>
-      <h1 className={s.headerTitle}>State Manager App</h1>
+      <h1 className={s.headerTitle}>Mini-shop</h1>
       <CartSummary />
       <ThemeController value={theme} changeTheme={setTheme} />
     </header>
